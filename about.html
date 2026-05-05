@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - Enchanted Arcane</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: url('Untitled-13.png') no-repeat center center fixed;
+            background-size: cover;
+            color: #fff;
+            text-align: center;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            font-family: 'Georgia', serif;
+        }
+
+        /* Header */
+        header {
+            background: rgba(0, 0, 0, 0.7);
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        header .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        header .logo img {
+            height: 40px;
+            margin-right: 0.5rem;
+        }
+
+        header .logo span {
+            font-size: 1.2rem;
+            color: #d4a017;
+        }
+
+        nav a {
+            color: #d4a017;
+            text-decoration: none;
+            margin: 0 1.5rem;
+            font-size: 1rem;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        /* Main Content */
+        main {
+            flex: 1;
+            padding: 2rem;
+            padding-top: 80px; /* Adjusted for fixed header */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-text {
+            font-family: 'Great Vibes', cursive;
+            font-size: 4rem;
+            font-weight: normal;
+            line-height: 1.2;
+            color: #d4a017;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            margin-bottom: 1rem;
+        }
+
+        .subtext {
+            font-size: 1.2rem;
+            color: #fff;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+            max-width: 600px;
+            margin-bottom: 2rem;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(0, 0, 0, 0.7);
+            padding: 2rem;
+            display: flex;
+            justify-content: center;
+            gap: 7rem;
+        }
+
+        footer a {
+            color: #d4a017;
+            text-decoration: none;
+            font-size: 1.5rem;
+            font-family: 'Georgia', serif;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            header .logo img {
+                height: 30px;
+            }
+
+            header .logo span {
+                font-size: 1rem;
+            }
+
+            nav a {
+                margin: 0 1rem;
+                font-size: 0.9rem;
+            }
+
+            .hero-text {
+                font-size: 2.5rem;
+            }
+
+            .subtext {
+                font-size: 1rem;
+            }
+
+            footer {
+                flex-direction: column;
+                gap: 2rem;
+                padding: 1.5rem;
+            }
+
+            footer a {
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header .logo img {
+                height: 25px;
+            }
+
+            header .logo span {
+                font-size: 0.9rem;
+            }
+
+            nav a {
+                margin: 0 0.5rem;
+                font-size: 0.8rem;
+            }
+
+            .hero-text {
+                font-size: 2rem;
+            }
+
+            .subtext {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img src="logoea.png" alt="Enchanted Arcane Logo">
+            
+        </div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="card meaning.html">Card Meaning</a>
+            <a href="login.html">Login</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+        <h1 class="hero-text">About Us</h1>
+        <h3><p><b>Unlock the unseen. Embrace the unknown. Discover your path.</b></p></h3><br><br>
+        <p class="subtext">Welcome to MysticArcana, your portal into the world of intuitive guidance and soulful clarity. We believe that every question carries an answer within—waiting to be revealed through the ancient art of Tarot.
+
+            Founded by a circle of experienced tarot readers and spiritual guides, MysticArcana was created to offer a sacred space where modern seekers can connect with timeless wisdom. Whether you're at a crossroads in life, searching for love, seeking clarity in your career, or simply curious about the energies surrounding you, our intuitive readings are designed to provide honest, compassionate insights.
+            
+            We offer a range of reading styles—from traditional spreads to intuitive one-card draws, from astrology-infused readings to chakra-based tarot interpretations. Each session is crafted with care, respect, and the intention to empower.
+            
+            Our mission is simple: to help you see what you already sense. Because when you trust your inner knowing, the path ahead becomes clear.<br><br>
+            For personalised live reading and any enquairy you can contact us at +91-71-9009-1800</p>
+    </main>
+
+    <footer>
+        <a href="about.html">About Us</a>
+        <a href="https://www.instagram.com/_enchanted_arcane_/">Instagram</a>
+    </footer>
+</body>
+</html>

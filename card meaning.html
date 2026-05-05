@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Card Meaning - Enchanted Arcane</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: url('Untitled-13.png') no-repeat center center fixed;
+            background-size: cover;
+            color: #fff;
+            text-align: center;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        /* Header */
+        header {
+            background: rgba(0, 0, 0, 0.7);
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        header .logo img {
+            height: 50px;
+        }
+
+        nav a {
+            color: #d4a017;
+            text-decoration: none;
+            margin: 0 1.5rem;
+            font-size: 1rem;
+            font-family: 'Georgia', serif;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        /* Main Content */
+        main {
+            padding: 2rem;
+            padding-top: 80px; /* Adjusted for fixed header */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .hero-text {
+            font-family: 'Great Vibes', cursive;
+            font-size: 4rem;
+            font-weight: normal;
+            line-height: 1.2;
+            color: #d4a017;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            margin-bottom: 2rem;
+        }
+
+        /* Card List */
+        .card-list {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .card-entry {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.5rem;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 1rem;
+            border-radius: 8px;
+            border: 1px solid #d4a017;
+        }
+
+        .custom-card {
+            width: 185px;
+            height: 321px;
+            background: #000;
+            border: 5px solid #d4a017;
+            border-radius: 5px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Georgia', serif;
+            font-size: 1.5rem;
+            color: #fff;
+            text-align: center;
+            padding: 0.5rem;
+        }
+
+        .card-info {
+            flex: 1;
+            text-align: left;
+        }
+
+        .card-name {
+            font-family: 'Georgia', serif;
+            font-size: 1.5rem;
+            color: #d4a017;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-description {
+            font-family: 'Georgia', serif;
+            font-size: 1rem;
+            color: #fff;
+            line-height: 1.5;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(0, 0, 0, 0.7);
+            padding: 2rem;
+            display: flex;
+            justify-content: center;
+            gap: 7rem;
+        }
+
+        footer a {
+            color: #d4a017;
+            text-decoration: none;
+            font-size: 1.5rem;
+            font-family: 'Georgia', serif;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-text {
+                font-size: 2.5rem;
+            }
+
+            nav a {
+                margin: 0 1rem;
+                font-size: 0.9rem;
+            }
+
+            .card-entry {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+
+            .custom-card {
+                width: 150px;
+                height: 260px;
+                font-size: 1.3rem;
+            }
+
+            .card-name {
+                font-size: 1.3rem;
+            }
+
+            .card-description {
+                font-size: 0.9rem;
+            }
+
+            footer {
+                flex-direction: column;
+                gap: 2rem;
+                padding: 1.5rem;
+            }
+
+            footer a {
+                font-size: 1.2rem;
+            }
+
+            header .logo img {
+                height: 40px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .custom-card {
+                width: 120px;
+                height: 208px;
+                font-size: 1.1rem;
+            }
+
+            .card-name {
+                font-size: 1.1rem;
+            }
+
+            .card-description {
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img src="logoea.png" alt="Enchanted Arcane Logo">
+        </div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="card meaning.html">Card Meaning</a>
+            <a href="login.html">Login</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+        <h1 class="hero-text">Card Meaning</h1>
+        <div class="card-list">
+            <div class="card-entry">
+                <div class="custom-card">The Fool</div>
+                <div class="card-info">
+                    <h2 class="card-name">The Fool</h2>
+                    <p class="card-description">The Fool is young and adventurous. He has not yet experienced the ups and downs of life, leaving him unaware of the potential dangers ahead, but also open to endless possibilities. The Fool encourages you to take a 'leap of faith' when you are at a crossroads in your life. You are about to embark on a new journey, one that may be risky but also full of potential.</p>
+                </div>
+            </div>
+            <div class="card-entry">
+                <div class="custom-card">The Magician</div>
+                <div class="card-info">
+                    <h2 class="card-name">The Magician</h2>
+                    <p class="card-description">The Magician is a card of manifestation. It represents your ability to take action and create your own reality. You have all the tools and resources you need to succeed, but you must channel your energy and focus on your goals. The Magician encourages you to tap into your inner power and make things happen.</p>
+                </div>
+            </div>
+            <div class="card-entry">
+                <div class="custom-card">The High Priestess</div>
+                <div class="card-info">
+                    <h2 class="card-name">The High Priestess</h2>
+                    <p class="card-description">The High Priestess is the guardian of intuition and the subconscious. She encourages you to trust your inner voice and listen to your instincts. This card often appears when you need to look beyond the surface and seek deeper truths. The High Priestess invites you to explore your spiritual side and embrace the mysteries of life.</p>
+                </div>
+            </div>
+            <div class="card-entry">
+                <div class="custom-card">The Empress</div>
+                <div class="card-info">
+                    <h2 class="card-name">The Empress</h2>
+                    <p class="card-description">The Empress is the embodiment of nurturing and abundance. She represents fertility, creativity, and the beauty of life. The Empress encourages you to connect with your feminine energy, embrace your creativity, and nurture those around you. This card often appears when you are about to embark on a period of growth and prosperity.</p>
+                </div>
+            </div>
+            <div class="card-entry">
+                <div class="custom-card">The Emperor</div>
+                <div class="card-info">
+                    <h2 class="card-name">The Emperor</h2>
+                    <p class="card-description">The Emperor is a symbol of authority and structure. He represents discipline, control, and the power to create order out of chaos. The Emperor encourages you to take charge of your life, set boundaries, and establish a solid foundation. This card often appears when you need to assert your authority or take on a leadership role.</p>
+                </div>
+            </div>
+            <div class="card-entry">
+                <div class="custom-card">The Hierophant</div>
+                <div class="card-info">
+                    <h2 class="card-name">The Hierophant</h2>
+                    <p class="card-description">The Hierophant represents tradition and spiritual guidance. He encourages you to seek wisdom from established institutions or mentors. The Hierophant often appears when you are seeking answers or guidance, urging you to follow a path of tradition or conventional wisdom. This card also signifies a need for structure and conformity.</p>
+                </div>
+            </div>
+            <div class="card-entry">
+                <div class="custom-card">The Lovers</div>
+                <div class="card-info">
+                    <h2 class="card-name">The Lovers</h2>
+                    <p class="card-description">The Lovers card represents love, partnership, and choices. It signifies a deep connection with another person or a decision that will have a lasting impact on your life. The Lovers encourage you to follow your heart and align your actions with your values. This card often appears when you are faced with a significant choice or a new relationship.</p>
+                </div>
+            </div>
+            <div class="card-entry">
+                <div class="custom-card">The Chariot</div>
+                <div class="card-info">
+                    <h2 class="card-name">The Chariot</h2>
+                    <p class="card-description">The Chariot is a card of determination and willpower. It represents your ability to overcome obstacles and achieve victory through focus and control. The Chariot encourages you to harness your inner strength, stay disciplined, and move forward with confidence. This card often appears when you are on the path to success.</p>
+                </div>
+            </div>
+            <div class="card-entry">
+                <div class="custom-card">Strength</div>
+                <div class="card-info">
+                    <h2 class="card-name">Strength</h2>
+                    <p class="card-description">Strength represents inner courage and resilience. It encourages you to face challenges with patience, compassion, and self-control. This card reminds you that true strength comes from within and that you have the power to overcome any obstacle. Strength often appears when you need to tap into your inner resolve.</p>
+                </div>
+            </div>
+            <div class="card-entry">
+                <div class="custom-card">The Hermit</div>
+                <div class="card-info">
+                    <h2 class="card-name">The Hermit</h2>
+                    <p class="card-description">The Hermit is a card of introspection and solitude. He encourages you to take a step back, reflect, and seek inner wisdom. The Hermit often appears when you need to withdraw from the outside world and focus on your spiritual growth. This card signifies a time of self-discovery and enlightenment.</p>
+                </div>
+            </div>
+            <div class="card-entry">
+                <div class="custom-card">Wheel of Fortune</div>
+                <div class="card-info">
+                    <h2 class="card-name">Wheel of Fortune</h2>
+                    <p class="card-description">The Wheel of Fortune represents cycles, change, and destiny. It signifies that life is in constant motion, and you are at the mercy of fate. The Wheel encourages you to embrace change, trust in the universe, and go with the flow. This card often appears when a significant shift is about to occur.</p>
+                </div>
+            </div>
+            <div class="card-entry">
+                <div class="custom-card">Justice</div>
+                <div class="card-info">
+                    <h2 class="card-name">Justice</h2>
+                    <p class="card-description">Justice is a card of balance and fairness. It represents truth, accountability, and the consequences of your actions. Justice encourages you to make decisions with integrity and to seek fairness in all situations. This card often appears when you are facing a moral dilemma or seeking resolution.</p>
+                </div>
+            </div>
+            <div class="card-entry">
+                <div class="custom-card">The Hanged Man</div>
+                <div class="card-info">
+                    <h2 class="card-name">The Hanged Man</h2>
+                    <p class="card-description">The Hanged Man represents sacrifice and surrender. It encourages you to let go of control and see things from a new perspective. The Hanged Man often appears when you need to release old patterns, accept delays, or embrace a period of transition. This card signifies a time of spiritual growth.</p>
+                </div>
+            </div>
+            <div class="card-entry">
+                <div class="custom-card">Death</div>
+                <div class="card-info">
+                    <h2 class="card-name">Death</h2>
+                    <p class="card-description">Death is a card of transformation and endings. It represents the end of a cycle and the beginning of something new. Death encourages you to let go of the past, embrace change, and move forward with a fresh start. This card often appears when a major change is on the horizon.</p>
+                </div>
+            </div>
+            <div class="card-entry">
+                <div class="custom-card">Temperance</div>
+                <div class="card-info">
+                    <h2 class="card-name">Temperance</h2>
+                    <p class="card-description">Temperance represents balance and moderation. It encourages you to find harmony in your life and practice patience. Temperance often appears when you need to blend opposing forces, find middle ground, or heal from past conflicts. This card signifies a time of inner peace and balance.</p>
+                </div>
+            </div>
+            <div class="card-entry">
+                <div class="custom-card">The Devil</div>
+                <div class="card-info">
+                    <h2 class="card-name">The Devil</h2>
+                    <p class="card-description">The Devil represents temptation and bondage. It signifies a situation where you feel trapped by your own desires or fears. The Devil encourages you to break free from unhealthy patterns, confront your shadow self, and reclaim your power. This card often appears when you need to address issues of control or addiction.</p>
+                </div>
+            </div>
+            <div class="card-entry">
+                <div class="custom-card">The Tower</div>
+                <div class="card-info">
+                    <h2 class="card-name">The Tower</h2>
+                    <p class="card-description">The Tower represents sudden change and upheaval. It signifies the destruction of old structures to make way for new growth. The Tower encourages you to embrace change, even if it feels chaotic, as it will lead to liberation and truth. This card often appears when a major wake-up call is needed.</p>
+                </div>
+            </div>
+            <div class="card-entry">
+                <div class="custom-card">The Star</div>
+                <div class="card-info">
+                    <h2 class="card-name">The Star</h2>
+                    <p class="card-description">The Star is a card of hope and healing. It represents a renewed sense of faith and inspiration after a difficult time. The Star encourages you to believe in yourself, follow your dreams, and trust in the universe. This card often appears when you are entering a period of calm and clarity.</p>
+                </div>
+            </div>
+            <div class="card-entry">
+                <div class="custom-card">The Moon</div>
+                <div class="card-info">
+                    <h2 class="card-name">The Moon</h2>
+                    <p class="card-description">The Moon represents illusion and the subconscious. It signifies a time of uncertainty, confusion, or hidden truths. The Moon encourages you to trust your intuition, face your fears, and uncover what lies beneath the surface. This card often appears when you are dealing with uncertainty or self-doubt.</p>
+                </div>
+            </div>
+            <div class="card-entry">
+                <div class="custom-card">The Sun</div>
+                <div class="card-info">
+                    <h2 class="card-name">The Sun</h2>
+                    <p class="card-description">The Sun is a card of joy and success. It represents positivity, vitality, and achievement. The Sun encourages you to embrace your inner light, celebrate your accomplishments, and share your warmth with others. This card often appears when you are experiencing a period of happiness and clarity.</p>
+                </div>
+            </div>
+            <div class="card-entry">
+                <div class="custom-card">Judgement</div>
+                <div class="card-info">
+                    <h2 class="card-name">Judgement</h2>
+                    <p class="card-description">Judgement represents awakening and renewal. It signifies a time of self-reflection, transformation, and answering a higher calling. Judgement encourages you to let go of past mistakes, embrace your true purpose, and step into a new phase of life. This card often appears during a time of significant change.</p>
+                </div>
+            </div>
+            <div class="card-entry">
+                <div class="custom-card">The World</div>
+                <div class="card-info">
+                    <h2 class="card-name">The World</h2>
+                    <p class="card-description">The World represents completion and fulfillment. It signifies the end of a cycle and the achievement of your goals. The World encourages you to celebrate your success, embrace wholeness, and prepare for a new journey. This card often appears when you are reaching a significant milestone.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <a href="about.html">About Us</a>
+        <a href="https://www.instagram.com/_enchanted_arcane_/">Instagram</a>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Card Reading - Enchanted Arcane</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: url('Untitled-13.png') no-repeat center center fixed;
+            background-size: cover;
+            color: #fff;
+            text-align: center;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        /* Header */
+        header {
+            background: rgba(0, 0, 0, 0.7);
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        header .logo img {
+            height: 50px;
+        }
+
+        nav a {
+            color: #d4a017;
+            text-decoration: none;
+            margin: 0 1.5rem;
+            font-size: 1rem;
+            font-family: 'Georgia', serif;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        /* Main Content */
+        main {
+            flex: 1;
+            padding: 2rem;
+            padding-top: 80px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .hero-text {
+            font-family: 'Great Vibes', cursive;
+            font-size: 4rem;
+            font-weight: normal;
+            line-height: 1.2;
+            color: #d4a017;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            margin-bottom: 1rem;
+        }
+
+        .subtext {
+            font-family: 'Georgia', serif;
+            font-size: 1.2rem;
+            color: #fff;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+            margin-bottom: 1rem;
+        }
+
+        /* Refresh Button */
+        .refresh-button {
+            background: rgba(0, 0, 0, 0.7);
+            color: #d4a017;
+            border: 2px solid #d4a017;
+            border-radius: 5px;
+            padding: 0.5rem 1rem;
+            font-family: 'Georgia', serif;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-bottom: 2rem;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        .refresh-button:hover {
+            background: #d4a017; /* Yellow background on hover */
+            color: #fff; /* White text on hover */
+        }
+
+        /* Card Grid */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 1rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .card:nth-child(21) {
+            grid-column: 2 / 3; /* 21st card centered */
+        }
+
+        .card:nth-child(22) {
+            grid-column: 4 / 5; /* 22nd card next to 21st, centered */
+        }
+
+        .card {
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .card-inner {
+            position: relative;
+            width: 185px;
+            height: 312px;
+            transition: transform 0.6s ease;
+            transform-style: preserve-3d;
+            background: linear-gradient(135deg, #d4a017, #4B0082), url('Untitled-14.jpg') center center / cover no-repeat;
+            background-blend-mode: overlay;
+            border: 2px solid #d4a017;
+            border-radius: 10px;
+        }
+
+        .card.flipped .card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .card-front,
+        .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 10px;
+        }
+
+        .card-front {
+            transform: rotateY(180deg);
+            background: #000;
+            color: #fff;
+            font-family: 'Georgia', serif;
+            font-size: 1.2rem;
+            text-align: center;
+            padding: 1rem;
+        }
+
+        .card-back {
+            transform: rotateY(0deg);
+        }
+
+        .card:not(.flipped):hover .card-inner {
+            transform: scale(1.05);
+        }
+
+        .card.hidden {
+            display: none;
+        }
+
+        /* Result Section */
+        .result-container {
+            display: none;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 2rem;
+            border-radius: 10px;
+            max-width: 600px;
+            margin: 2rem auto;
+            text-align: center;
+        }
+
+        .result-container.active {
+            display: block;
+        }
+
+        .result-container h2 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.5rem;
+            color: #d4a017;
+            margin-bottom: 1rem;
+        }
+
+        .result-container p {
+            font-family: 'Georgia', serif;
+            font-size: 1rem;
+            color: #fff;
+            line-height: 1.5;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(0, 0, 0, 0.7);
+            padding: 2rem;
+            display: flex;
+            justify-content: center;
+            gap: 7rem;
+        }
+
+        footer a {
+            color: #d4a017;
+            text-decoration: none;
+            font-size: 1.5rem;
+            font-family: 'Georgia', serif;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-text {
+                font-size: 2.5rem;
+            }
+
+            .subtext {
+                font-size: 1rem;
+            }
+
+            .refresh-button {
+                font-size: 0.9rem;
+                padding: 0.4rem 0.8rem;
+            }
+
+            nav a {
+                margin: 0 1rem;
+                font-size: 0.9rem;
+            }
+
+            .card-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 0.5rem;
+            }
+
+            .card:nth-child(21) {
+                grid-column: 1 / 2; /* Adjust for 3-column grid */
+            }
+
+            .card:nth-child(22) {
+                grid-column: 2 / 3; /* Next to 21st card */
+            }
+
+            .card-inner {
+                width: 100px;
+                height: 160px;
+            }
+
+            .card-front {
+                font-size: 1rem;
+            }
+
+            .result-container {
+                padding: 1.5rem;
+                max-width: 350px;
+            }
+
+            .result-container h2 {
+                font-size: 2rem;
+            }
+
+            .result-container p {
+                font-size: 0.9rem;
+            }
+
+            footer {
+                flex-direction: column;
+                gap: 2rem;
+                padding: 1.5rem;
+            }
+
+            footer a {
+                font-size: 1.2rem;
+            }
+
+            header .logo img {
+                height: 40px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .card-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .card:nth-child(21) {
+                grid-column: 1 / 2; /* Adjust for 2-column grid */
+            }
+
+            .card:nth-child(22) {
+                grid-column: 2 / 3; /* Next to 21st card */
+            }
+
+            .card-inner {
+                width: 90px;
+                height: 140px;
+            }
+
+            .card-front {
+                font-size: 0.9rem;
+            }
+
+            .result-container {
+                padding: 1rem;
+                max-width: 300px;
+            }
+
+            .result-container h2 {
+                font-size: 1.8rem;
+            }
+
+            .result-container p {
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img src="logoea.png" alt="Enchanted Arcane Logo">
+        </div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="card meaning.html">Card Meaning</a>
+            <a href="login.html">Login</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+        <h1 class="hero-text">Know Your Destiny</h1>
+        <p class="subtext">Select one card</p>
+        <button class="refresh-button" onclick="resetCards()">Shuffle Cards</button>
+        <div class="card-grid" id="card-grid">
+            <div class="card"><div class="card-inner"><div class="card-back"></div><div class="card-front">The Fool</div></div></div>
+            <div class="card"><div class="card-inner"><div class="card-back"></div><div class="card-front">The Magician</div></div></div>
+            <div class="card"><div class="card-inner"><div class="card-back"></div><div class="card-front">The High Priestess</div></div></div>
+            <div class="card"><div class="card-inner"><div class="card-back"></div><div class="card-front">The Empress</div></div></div>
+            <div class="card"><div class="card-inner"><div class="card-back"></div><div class="card-front">The Emperor</div></div></div>
+            <div class="card"><div class="card-inner"><div class="card-back"></div><div class="card-front">The Hierophant</div></div></div>
+            <div class="card"><div class="card-inner"><div class="card-back"></div><div class="card-front">The Lovers</div></div></div>
+            <div class="card"><div class="card-inner"><div class="card-back"></div><div class="card-front">The Chariot</div></div></div>
+            <div class="card"><div class="card-inner"><div class="card-back"></div><div class="card-front">Strength</div></div></div>
+            <div class="card"><div class="card-inner"><div class="card-back"></div><div class="card-front">The Hermit</div></div></div>
+            <div class="card"><div class="card-inner"><div class="card-back"></div><div class="card-front">Wheel of Fortune</div></div></div>
+            <div class="card"><div class="card-inner"><div class="card-back"></div><div class="card-front">Justice</div></div></div>
+            <div class="card"><div class="card-inner"><div class="card-back"></div><div class="card-front">The Hanged Man</div></div></div>
+            <div class="card"><div class="card-inner"><div class="card-back"></div><div class="card-front">Death</div></div></div>
+            <div class="card"><div class="card-inner"><div class="card-back"></div><div class="card-front">Temperance</div></div></div>
+            <div class="card"><div class="card-inner"><div class="card-back"></div><div class="card-front">The Devil</div></div></div>
+            <div class="card"><div class="card-inner"><div class="card-back"></div><div class="card-front">The Tower</div></div></div>
+            <div class="card"><div class="card-inner"><div class="card-back"></div><div class="card-front">The Star</div></div></div>
+            <div class="card"><div class="card-inner"><div class="card-back"></div><div class="card-front">The Moon</div></div></div>
+            <div class="card"><div class="card-inner"><div class="card-back"></div><div class="card-front">The Sun</div></div></div>
+            <div class="card"><div class="card-inner"><div class="card-back"></div><div class="card-front">Judgement</div></div></div>
+            <div class="card"><div class="card-inner"><div class="card-back"></div><div class="card-front">The World</div></div></div>
+        </div>
+        <div class="result-container" id="result-container">
+            <h2 id="result-title"></h2>
+            <p id="result-description"></p>
+        </div>
+    </main>
+
+    <footer>
+        <a href="about.html">About Us</a>
+        <a href="https://www.instagram.com/_enchanted_arcane_/">Instagram</a>
+    </footer>
+
+    <script>
+        const cards = document.querySelectorAll('.card');
+        const cardGrid = document.getElementById('card-grid');
+        const resultContainer = document.getElementById('result-container');
+        const resultTitle = document.getElementById('result-title');
+        const resultDescription = document.getElementById('result-description');
+
+        // Array of Major Arcana names
+        const cardNames = [
+            "The Fool", "The Magician", "The High Priestess", "The Empress", "The Emperor",
+            "The Hierophant", "The Lovers", "The Chariot", "Strength", "The Hermit",
+            "Wheel of Fortune", "Justice", "The Hanged Man", "Death", "Temperance",
+            "The Devil", "The Tower", "The Star", "The Moon", "The Sun", "Judgement", "The World"
+        ];
+
+        // Card meanings
+        const cardMeanings = {
+            "The Fool": "New beginnings, adventure, and embracing the unknown.",
+            "The Magician": "Manifestation, resourcefulness, and personal power.",
+            "The High Priestess": "Intuition, mystery, and inner wisdom.",
+            "The Empress": "Abundance, nurturing, and creativity.",
+            "The Emperor": "Authority, structure, and leadership.",
+            "The Hierophant": "Tradition, guidance, and spiritual wisdom.",
+            "The Lovers": "Love, harmony, and important choices.",
+            "The Chariot": "Determination, victory, and control.",
+            "Strength": "Courage, inner strength, and compassion.",
+            "The Hermit": "Introspection, solitude, and seeking truth.",
+            "Wheel of Fortune": "Change, cycles, and destiny.",
+            "Justice": "Fairness, truth, and accountability.",
+            "The Hanged Man": "Surrender, perspective, and sacrifice.",
+            "Death": "Transformation, endings, and new beginnings.",
+            "Temperance": "Balance, moderation, and harmony.",
+            "The Devil": "Temptation, bondage, and materialism.",
+            "The Tower": "Sudden change, upheaval, and revelation.",
+            "The Star": "Hope, inspiration, and healing.",
+            "The Moon": "Illusion, intuition, and the subconscious.",
+            "The Sun": "Joy, success, and vitality.",
+            "Judgement": "Reflection, awakening, and renewal.",
+            "The World": "Completion, fulfillment, and unity."
+        };
+
+        // Shuffle function using Fisher-Yates algorithm
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        // Function to reset cards
+        function resetCards() {
+            cards.forEach(card => {
+                card.classList.remove('flipped', 'hidden');
+            });
+            resultContainer.classList.remove('active');
+            const shuffledNames = shuffleArray([...cardNames]);
+            cards.forEach((card, index) => {
+                card.querySelector('.card-front').textContent = shuffledNames[index];
+            });
+        }
+
+        // Add click event for flipping cards and showing meaning
+        cards.forEach(card => {
+            card.addEventListener('click', (e) => {
+                e.preventDefault();
+                cards.forEach(c => {
+                    if (c !== card) {
+                        c.classList.add('hidden');
+                    } else {
+                        c.classList.add('flipped');
+                    }
+                });
+                const cardName = card.querySelector('.card-front').textContent;
+                resultTitle.textContent = cardName;
+                resultDescription.textContent = cardMeanings[cardName] || "A powerful card with deep significance.";
+                resultContainer.classList.add('active');
+            });
+        });
+
+        // Initial shuffle on page load
+        resetCards();
+    </script>
+</body>
+</html>

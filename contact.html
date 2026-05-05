@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Enchanted Arcane</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: url('Untitled-13.png') no-repeat center center fixed;
+            background-size: cover;
+            color: #fff;
+            text-align: center;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            font-family: 'Georgia', serif;
+        }
+
+        /* Header */
+        header {
+            background: rgba(0, 0, 0, 0.7);
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        header .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        header .logo img {
+            height: 40px;
+        }
+
+        nav a {
+            color: #d4a017;
+            text-decoration: none;
+            margin: 0 1.5rem;
+            font-size: 1rem;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        /* Main Content */
+        main {
+            flex: 1;
+            padding: 2rem;
+            padding-top: 80px; /* Adjusted for fixed header */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .login-container {
+            background: rgba(0, 0, 0, 0.7);
+            padding: 2rem;
+            border-radius: 10px;
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .login-container h2 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.5rem;
+            color: #d4a017;
+            margin-bottom: 1.5rem;
+        }
+
+        .login-container form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .login-container label {
+            font-size: 1rem;
+            color: #fff;
+            text-align: left;
+        }
+
+        .login-container input {
+            padding: 0.5rem;
+            font-size: 1rem;
+            border: none;
+            border-radius: 5px;
+            background: #fff;
+            color: #000;
+        }
+
+        .signup-link {
+            margin-top: 1rem;
+        }
+
+        .signup-link a {
+            color: #d4a017;
+            text-decoration: none;
+            font-size: 1rem;
+        }
+
+        .signup-link a:hover {
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(0, 0, 0, 0.7);
+            padding: 2rem;
+            display: flex;
+            justify-content: center;
+            gap: 7rem;
+        }
+
+        footer a {
+            color: #d4a017;
+            text-decoration: none;
+            font-size: 1.5rem;
+            font-family: 'Georgia', serif;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            header .logo img {
+                height: 30px;
+            }
+
+            nav a {
+                margin: 0 1rem;
+                font-size: 0.9rem;
+            }
+
+            .login-container {
+                padding: 1.5rem;
+                max-width: 350px;
+            }
+
+            .login-container h2 {
+                font-size: 2rem;
+            }
+
+            .login-container label {
+                font-size: 0.9rem;
+            }
+
+            .login-container input {
+                font-size: 0.9rem;
+            }
+
+            .signup-link a {
+                font-size: 0.9rem;
+            }
+
+            footer {
+                flex-direction: column;
+                gap: 2rem;
+                padding: 1.5rem;
+            }
+
+            footer a {
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header .logo img {
+                height: 25px;
+            }
+
+            nav a {
+                margin: 0 0.5rem;
+                font-size: 0.8rem;
+            }
+
+            .login-container {
+                padding: 1rem;
+                max-width: 300px;
+            }
+
+            .login-container h2 {
+                font-size: 1.8rem;
+            }
+
+            .login-container label {
+                font-size: 0.8rem;
+            }
+
+            .login-container input {
+                font-size: 0.8rem;
+            }
+
+            .signup-link a {
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img src="logoea.png" alt="Enchanted Arcane Logo">
+        </div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="card meaning.html">Card Meaning</a>
+            <a href="login.html">Login</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="login-container">
+            <h2>Contact</h2>
+            <form>
+                <label for="name">Name</label>
+            <input type="text" id="name" name="name" required>
+
+            <label for="email">E-mail</label>
+            <input type="email" id="email" name="email" required>
+
+            <label for="phone">Phone</label>
+            <input type="tel" id="phone" name="phone" required>
+
+            </form>
+            <div class="signup-link">
+                <a href="#signup">Submit</a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <a href="about.html">About Us</a>
+        <a href="https://www.instagram.com/_enchanted_arcane_/">Instagram</a>
+    </footer>
+</body>
+</html>
